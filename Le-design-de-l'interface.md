@@ -94,4 +94,36 @@ Plusieurs choses sont à retenir de ce bout de code :
 
 Pour plus de cohérence, de lisibilité et pou pouvoir facilement faire évoluer notre application, on va créer un dossier par fonctionnalité de notre application dans le dossier `lib`. On crée donc un dossier `grid` où on mettra tous les fichiers correspondants à la grille de mots.
 
-On remarque que la grille est constituée de 6 mots qui sont eux-mêmes constitués de 6 lettres chacun. Cette décomposition nous donne la structure de classe que l'on va créer : une classe pour la grille `Grid`, une classe pour les mots `Word`, et une classe pour les lettres `LetterTile`.
+On remarque que la grille est constituée de 6 mots qui sont eux-mêmes constitués de 6 lettres chacun. Cette décomposition nous donne la structure de classes que l'on va créer : un widget pour la grille `Grid`, un widget pour les mots `Word`, et un widget pour les lettres `LetterTile`.
+
+Allons du plus petit au plus global : voyons en premier `LetterTile` : 
+```dart
+import 'package:flutter/material.dart';
+
+class LetterTile extends StatelessWidget {
+  const LetterTile({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 0),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.tertiaryContainer,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        height: 56,
+        width: 56,
+        child: Center(
+          child: Text(
+            'L',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+C'est tout simplement le design créé sur Figma traduit sur Flutter. Pour l'instant, on garde un "L" dans toutes les tuiles, mais on changera ça lorsqu'on implémentera la logique, c'est à dire l'algorithme du jeu. Idem pour les couleurs des tuiles.
